@@ -5,7 +5,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 
-import { App } from './components/App.js'
+import { App } from './Root.jsx'
 
 if (import.meta.env.PROD) {
   registerSW()
