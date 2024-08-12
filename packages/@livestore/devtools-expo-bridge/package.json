@@ -1,0 +1,36 @@
+{
+  "name": "@livestore/devtools-expo-bridge",
+  "version": "0.0.55",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./api": {
+      "types": "./dist/api.d.ts",
+      "default": "./dist/api.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "echo No tests yet"
+  },
+  "dependencies": {
+    "@livestore/common": "workspace:*",
+    "@livestore/livestore": "workspace:*",
+    "@livestore/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "react": "^18.3.1",
+    "expo": "51.0.24"
+  },
+  "peerDependencies": {
+    "react": "18.x",
+    "expo": "51.x"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
