@@ -1,3 +1,4 @@
+// TODO remove OPFS stuff
 // https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle
 interface FileSystemSyncAccessHandle {
   close: () => void
