@@ -23,17 +23,17 @@ export const prepareNodeDevtoolsBridge = ({
     const nodeDevtoolsChannelStore = yield* makeChannelForConnectedMeshNode({
       node: meshNode,
       target: `app-store-${appHostId}`,
-      schema: { listen: Devtools.MessageFromAppHostStore, send: Devtools.MessageToAppHostStore },
+      schema: { listen: Devtools.MessageFromAppClientSession, send: Devtools.MessageToAppClientSession },
     })
 
     const nodeDevtoolsChannelCoordinator = yield* makeChannelForConnectedMeshNode({
       node: meshNode,
       target: `app-coordinator-${appHostId}`,
-      schema: { listen: Devtools.MessageFromAppHostCoordinator, send: Devtools.MessageToAppHostCoordinator },
+      schema: { listen: Devtools.MessageFromAppLeader, send: Devtools.MessageToAppLeader },
     })
 
     const responsePubSub = yield* PubSub.unbounded<
-      Devtools.MessageFromAppHostCoordinator | Devtools.MessageFromAppHostStore
+      Devtools.MessageFromAppLeader | Devtools.MessageFromAppClientSession
     >().pipe(Effect.acquireRelease(PubSub.shutdown))
 
     // const appHostInfoDeferred = yield* Deferred.make<{ appHostId: string; isLeader: boolean }>()
@@ -43,12 +43,7 @@ export const prepareNodeDevtoolsBridge = ({
       // Stream.tapLogWithLabel('fromCoordinator.listen'),
       Stream.tap((msg) =>
         Effect.gen(function* () {
-          if (msg._tag === 'LSD.AppHostReady') {
-            // const { appHostId, isLeader } = msg
-            // yield* Deferred.succeed(appHostInfoDeferred, { appHostId, isLeader })
-          } else {
-            yield* PubSub.publish(responsePubSub, msg)
-          }
+          yield* PubSub.publish(responsePubSub, msg)
         }),
       ),
       Stream.runDrain,
@@ -92,11 +87,11 @@ export const prepareNodeDevtoolsBridge = ({
     const sendToAppHost: Devtools.PrepareDevtoolsBridge['sendToAppHost'] = (msg) =>
       Effect.gen(function* () {
         // NOTE it's possible that a message is for both the coordinator and the store (e.g. Disconnect)
-        if (Schema.is(Devtools.MessageToAppHostCoordinator)(msg)) {
+        if (Schema.is(Devtools.MessageToAppLeader)(msg)) {
           yield* nodeDevtoolsChannelCoordinator.send(msg)
         }
 
-        if (Schema.is(Devtools.MessageToAppHostStore)(msg)) {
+        if (Schema.is(Devtools.MessageToAppClientSession)(msg)) {
           yield* nodeDevtoolsChannelStore.send(msg)
         }
       }).pipe(Effect.withSpan('sendToAppHost'), Effect.orDie)
