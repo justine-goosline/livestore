@@ -1,9 +1,10 @@
 // @ts-check
 
-import { livestoreDevtoolsPlugin } from '@livestore/devtools-vite'
-import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import process from 'node:process'
+
+import { livestoreDevtoolsPlugin } from '@livestore/devtools-vite'
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import svgr from 'vite-plugin-svgr'
@@ -13,7 +14,7 @@ const isProdBuild = process.env.NODE_ENV === 'production'
 // https://vitejs.dev/config/
 export default defineConfig({
   server: {
-    port: 60000,
+    port: 60_000,
     fs: {
       // NOTE currently needed for embedding the `LiveStore` monorepo in another monorepo (e.g. under `/other-monorepo/submodules/livestore`)
       allow: process.env.MONOREPO_ROOT ? [process.env.MONOREPO_ROOT] : [process.env.WORKSPACE_ROOT!],

@@ -1,6 +1,6 @@
 {
   "name": "livestore-example-src-linearlite",
-  "version": "0.0.1",
+  "version": "0.0.0",
   "type": "module",
   "dependencies": {
     "@headlessui/react": "2.2.0",
@@ -63,7 +63,6 @@
     "vite-plugin-pwa": "^0.21.1",
     "vite-plugin-svgr": "^4.2.0"
   },
-  "license": "Apache-2.0",
   "scripts": {
     "build": "vite build",
     "dev": "vite --force",
