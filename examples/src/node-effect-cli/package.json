@@ -1,5 +1,5 @@
 {
-  "name": "livestore-example-src-cli",
+  "name": "livestore-example-src-node-effect-cli",
   "version": "0.0.0",
   "type": "module",
   "private": true,
