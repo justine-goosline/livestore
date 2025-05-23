@@ -1,3 +1,5 @@
+import process from 'node:process'
+
 import { makeAdapter } from '@livestore/adapter-node'
 import { createStorePromise } from '@livestore/livestore'
 import { makeCfSync } from '@livestore/sync-cf'
@@ -13,17 +15,18 @@ const main = async () => {
   const store = await createStorePromise({
     adapter,
     schema,
-    storeId: 'test',
+    storeId: process.env.STORE_ID ?? 'test',
     syncPayload: { authToken: 'insecure-token-change-me' },
   })
 
-  store.commit(events.todoCreated({ id: crypto.randomUUID(), text: 'Buy milk' }))
+  store.commit(events.todoCreated({ id: crypto.randomUUID(), text: 'Task created from node-adapter' }))
 
   const todos = store.query(tables.todos)
 
   console.log('todos', todos)
 
   // TODO wait for syncing to be complete
+  await new Promise((resolve) => setTimeout(resolve, 1000))
   await store.shutdown()
 }
 
